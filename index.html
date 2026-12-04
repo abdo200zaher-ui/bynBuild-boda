@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b31">
+  <meta name="description" content="مزرعتي - نظام إدارة مزارع الدواجن">
+  <title>مزرعتي | إدارة مزارع الدواجن</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <section class="auth-card">
+      <img src="assets/logo.svg" class="brand-logo" alt="شعار مزرعتي">
+      <h1>مزرعتي</h1>
+      <p class="muted">نظام إدارة مزارع الدواجن</p>
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">تسجيل الدخول</button>
+        <button class="tab" data-auth-tab="signup">إنشاء حساب</button>
+      </div>
+      <form id="authForm">
+        <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="8 أحرف على الأقل"></label>
+        <label id="nameWrap" class="hidden">الاسم<input id="fullName" type="text" autocomplete="name" placeholder="اسم صاحب المزرعة"></label>
+        <button class="primary full" id="authSubmit">دخول</button>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+      <p class="tiny muted">بياناتك لا تظهر إلا للحسابات المصرح لها. لا تشارك كلمة المرور مع أي شخص.</p>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><img src="assets/logo.svg" alt=""><div><b>مزرعتي</b><small>إدارة ذكية للمزرعة</small></div></div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">لوحة التحكم</button>
+        <button class="nav-btn" data-page="farms">المزارع والعنابر</button>
+        <button class="nav-btn" data-page="flocks">الدورات والقطعان</button>
+        <button class="nav-btn" data-page="daily">السجل اليومي</button>
+        <button class="nav-btn" data-page="feed">العلف والمخزون</button>
+        <button class="nav-btn" data-page="health">التحصينات والعلاج</button>
+        <button class="nav-btn" data-page="finance">المصروفات والمبيعات</button>
+        <button class="nav-btn admin-only hidden" data-page="admin">إدارة العملاء</button>
+      </nav>
+      <div class="side-bottom">
+        <span id="userLabel">الحساب</span>
+        <button id="logoutBtn" class="outline full">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" aria-label="فتح القائمة">☰</button>
+        <div><h2 id="pageTitle">لوحة التحكم</h2><p id="farmContext" class="muted">ملخص نشاط المزرعة</p></div>
+        <span id="subscriptionBadge" class="pill">جارٍ التحقق من الاشتراك</span>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><h1>أهلاً بك في مزرعتي</h1><p>تابع أداء المزرعة وسجّل عملياتك اليومية بسهولة.</p></div><img src="assets/logo.svg" alt=""></div>
+        <div id="stats" class="stats-grid">
+          <article class="stat"><span>المزارع</span><b id="statFarms">—</b></article>
+          <article class="stat"><span>العنابر</span><b id="statBarns">—</b></article>
+          <article class="stat"><span>الدورات النشطة</span><b id="statFlocks">—</b></article>
+          <article class="stat"><span>إجمالي النفوق المسجل</span><b id="statDeaths">—</b></article>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>آخر السجلات اليومية</h3><button class="text-btn" data-go="daily">إضافة سجل</button></div><div id="recentRecords" class="empty">لا توجد سجلات بعد.</div></div>
+        <div class="notice">تنبيه: البرنامج أداة لتسجيل وإدارة البيانات، ولا يستبدل متابعة الطبيب البيطري أو مراجعة الأرقام المحاسبية.</div>
+      </section>
+
+      <section id="farmsPage" class="page hidden">
+        <div class="panel">
+          <h3>إضافة مزرعة</h3>
+          <form id="farmForm" class="form-grid"><label>اسم المزرعة<input id="farmName" required maxlength="100"></label><label>الموقع<input id="farmLocation" maxlength="160"></label><button class="primary">حفظ المزرعة</button></form>
+        </div>
+        <div class="panel"><h3>المزارع والعنابر</h3><div id="farmsList" class="cards-list empty">لا توجد مزارع.</div></div>
+        <div class="panel"><h3>إضافة عنبر</h3><form id="barnForm" class="form-grid"><label>المزرعة<select id="barnFarm" required></select></label><label>اسم العنبر<input id="barnName" required maxlength="100"></label><label>السعة (طائر)<input id="barnCapacity" type="number" min="1" required></label><button class="primary">إضافة العنبر</button></form></div>
+      </section>
+
+      <section id="flocksPage" class="page hidden">
+        <div class="panel"><h3>فتح دورة تربية</h3><form id="flockForm" class="form-grid"><label>العنبر<select id="flockBarn" required></select></label><label>اسم/رقم الدورة<input id="flockName" required maxlength="100"></label><label>عدد الكتاكيت المستلمة<input id="flockChicks" type="number" min="1" required></label><label>تاريخ الاستلام<input id="flockDate" type="date" required></label><button class="primary">حفظ الدورة</button></form></div>
+        <div class="panel"><h3>الدورات</h3><div id="flocksList" class="empty">لا توجد دورات.</div></div>
+      </section>
+
+      <section id="dailyPage" class="page hidden">
+        <div class="panel"><h3>تسجيل متابعة يومية</h3><form id="dailyForm" class="form-grid"><label>الدورة<select id="dailyFlock" required></select></label><label>التاريخ<input id="dailyDate" type="date" required></label><label>العمر (يوم)<input id="ageDays" type="number" min="0"></label><label>النفوق اليومي<input id="deaths" type="number" min="0" value="0" required></label><label>متوسط الوزن (جرام)<input id="avgWeight" type="number" min="0" step="1"></label><label>الحرارة °م<input id="temperature" type="number" step="0.1"></label><label>الرطوبة %<input id="humidity" type="number" min="0" max="100"></label><label>استهلاك المياه (لتر)<input id="water" type="number" min="0" step="0.1"></label><label>العلف المستهلك (كجم)<input id="feedUsed" type="number" min="0" step="0.1"></label><label class="span-2">ملاحظات<textarea id="dailyNotes" rows="2"></textarea></label><button class="primary">حفظ السجل</button></form></div>
+        <div class="panel"><h3>السجلات اليومية</h3><div id="dailyList" class="table-wrap empty">لا توجد سجلات.</div></div>
+      </section>
+
+      <section id="feedPage" class="page hidden">
+        <div class="panel"><h3>حركة العلف</h3><form id="feedForm" class="form-grid"><label>المزرعة<select id="feedFarm" required></select></label><label>نوع الحركة<select id="feedType"><option value="شراء">شراء / إضافة للمخزون</option><option value="صرف">صرف / استهلاك</option></select></label><label>نوع العلف<input id="feedName" required placeholder="بادئ / نامي / ناهي"></label><label>الكمية (كجم)<input id="feedQty" type="number" min="0.1" step="0.1" required></label><label>سعر الكيلو (اختياري)<input id="feedPrice" type="number" min="0" step="0.01"></label><label>التاريخ<input id="feedDate" type="date" required></label><button class="primary">حفظ الحركة</button></form></div>
+        <div class="panel"><h3>حركات العلف</h3><div id="feedList" class="empty">لا توجد حركات.</div></div>
+      </section>
+
+      <section id="healthPage" class="page hidden">
+        <div class="panel"><h3>تسجيل تحصين أو علاج</h3><form id="healthForm" class="form-grid"><label>الدورة<select id="healthFlock" required></select></label><label>التاريخ<input id="healthDate" type="date" required></label><label>النوع<select id="healthType"><option>تحصين</option><option>علاج</option><option>إجراء وقائي</option></select></label><label>اسم التحصين / الدواء<input id="healthName" required></label><label class="span-2">الجرعة والطريقة والملاحظات<textarea id="healthNotes" rows="2"></textarea></label><button class="primary">حفظ</button></form></div>
+        <div class="panel"><h3>السجل الصحي</h3><div id="healthList" class="empty">لا توجد سجلات.</div></div>
+      </section>
+
+      <section id="financePage" class="page hidden">
+        <div class="panel"><h3>تسجيل مصروف أو مبيعة</h3><form id="financeForm" class="form-grid"><label>المزرعة<select id="financeFarm" required></select></label><label>نوع العملية<select id="financeType"><option value="مصروف">مصروف</option><option value="مبيعات">مبيعات</option></select></label><label>البيان<input id="financeDesc" required></label><label>المبلغ بالجنيه<input id="financeAmount" type="number" min="0.01" step="0.01" required></label><label>التاريخ<input id="financeDate" type="date" required></label><label>العميل / المورد<input id="financeParty"></label><button class="primary">حفظ العملية</button></form></div>
+        <div class="panel"><h3>الحركة المالية</h3><div id="financeList" class="empty">لا توجد عمليات.</div></div>
+      </section>
+
+      <section id="adminPage" class="page hidden">
+        <div class="panel"><h3>إدارة العملاء والاشتراكات</h3><p class="muted">تظهر هذه الصفحة لحساب المدير الرئيسي فقط. إدارة الاشتراكات تتم من قاعدة البيانات بصلاحية آمنة؛ لا يمكن تفعيل حساب عميل من المتصفح.</p><div id="adminInfo" class="empty">جارٍ تحميل البيانات...</div></div>
+      </section>
+
+      <footer>مزرعتي © <span id="year"></span> — جميع الحقوق محفوظة</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

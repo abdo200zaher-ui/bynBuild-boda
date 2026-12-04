@@ -1,0 +1,13 @@
+{
+  "name": "مزرعتي - إدارة مزارع الدواجن",
+  "short_name": "مزرعتي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101b31",
+  "theme_color": "#101b31",
+  "icons": [
+    {"src":"assets/logo.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
